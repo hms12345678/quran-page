@@ -2,144 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>إذاعة القرآن الكريم | خالص لله</title>
-    <style>
-        :root {
-            --royal-blue: #002366;
-            --deep-blue: #001a4d;
-            --glow: #4facfe;
-        }
-
-        * { 
-            box-sizing: border-box; 
-            -webkit-tap-highlight-color: transparent; 
-        }
-
-        body {
-            margin: 0; 
-            padding: 0;
-            display: flex; 
-            justify-content: center; 
-            align-items: center;
-            min-height: 100vh;
-            background: radial-gradient(circle at center, var(--royal-blue), var(--deep-blue));
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: white;
-            overflow: hidden; /* لمنع السكرول في الموبايل */
-        }
-
-        .radio-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 2rem 1.5rem;
-            border-radius: 40px;
-            text-align: center;
-            width: 85vw; /* عرض مرن حسب حجم الشاشة */
-            max-width: 400px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-        }
-
-        .selector-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 2rem;
-            background: rgba(0, 0, 0, 0.25);
-            padding: 8px;
-            border-radius: 20px;
-        }
-
-        .station-btn {
-            padding: 12px 4px;
-            border: none;
-            border-radius: 12px;
-            background: transparent;
-            color: rgba(255,255,255,0.7);
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.8rem;
-            transition: all 0.3s ease;
-        }
-
-        .station-btn.active {
-            background: var(--glow);
-            color: white;
-            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.4);
-        }
-
-        .icon-circle {
-            width: 90px; height: 90px;
-            background: linear-gradient(135deg, var(--glow), var(--royal-blue));
-            margin: 0 auto 1rem;
-            border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 40px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-
-        h1 { 
-            font-size: 1.2rem; 
-            margin: 0.5rem 0; 
-            min-height: 3.5rem; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            line-height: 1.3; 
-        }
-
-        p { 
-            font-size: 0.9rem; 
-            color: var(--glow); 
-            margin-bottom: 1.5rem; 
-            font-weight: 500;
-        }
-
-        .visualizer {
-            display: flex; justify-content: center; align-items: flex-end;
-            gap: 6px; height: 40px; margin-bottom: 2rem;
-            visibility: hidden;
-        }
-
-        .playing .visualizer { visibility: visible; }
-        .bar { width: 6px; background: var(--glow); border-radius: 10px; height: 10px; }
-        .playing .bar { animation: bounce 1s infinite ease-in-out; }
-
-        @keyframes bounce { 
-            0%, 100% { height: 10px; } 
-            50% { height: 40px; } 
-        }
-
-        .play-btn {
-            background: white; border: none;
-            width: 80px; height: 80px; border-radius: 50%;
-            cursor: pointer; margin-bottom: 2rem;
-            display: inline-flex; justify-content: center; align-items: center;
-            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-
-        .play-btn:active { transform: scale(0.9); }
-        .play-btn svg { width: 35px; fill: var(--royal-blue); }
-
-        .volume-container {
-            display: flex; align-items: center; gap: 12px;
-            background: rgba(255, 255, 255, 0.05); 
-            padding: 10px 15px; 
-            border-radius: 20px;
-        }
-
-        input[type="range"] { 
-            flex: 1; 
-            accent-color: var(--glow); 
-            cursor: pointer;
-            height: 4px;
-        }
-    </style>
+        <meta name="theme-color" content="#0e1411">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="theme.css">
+    <script src="fx.js" defer></script>
 </head>
-<body>
+<body class="p-radio">
+    <a class="home-chip" href="page1.html">الرئيسية</a>
 
     <div class="radio-card" id="mainCard">
         <div class="selector-container">

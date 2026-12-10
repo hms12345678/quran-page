@@ -4,8 +4,8 @@
   "description": "تطبيق أذكار وراديو إسلامي",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#0e1411",
+  "theme_color": "#0e1411",
   "icons": [
     {
       "src": "./icon-192.png",

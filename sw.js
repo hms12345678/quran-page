@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khalis-lillah-v12'; // تحديث لـ v12
+const CACHE_NAME = 'khalis-lillah-v20'; // تحديث لـ v12
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,13 @@ const STATIC_ASSETS = [
   './radio.html',
   './ebtehalat.html',
   './manifest.json',
+  './theme.css',
+  './fx.js',
+  './hadeth.html',
+  './moorning.html',
+  './night.html',
+  './noom.html',
+  './salah.html',
   './icon-192.png',
   './icon-512.png',
   './widget.html' // ضفنا ملف الودجت هنا
