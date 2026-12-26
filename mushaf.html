@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>المصحف الشريف | خالص لوجه الله</title>
+<link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#0e1411">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+@font-face{font-family:hafs;src:url(https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2) format('woff2')}
+.ms-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px auto;max-width:620px}
+.ms-bar select,.ms-bar input,.ms-bar button{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--f)}
+.ms-bar input{width:90px;text-align:center}
+.page{max-width:620px;margin:0 auto;background:#fdf8e8;color:#111;padding:8px;border:3px solid #1f6b52;border-radius:6px;touch-action:pan-y}
+.inner{border:6px double #b48a2c;padding:8px 2.5%;container-type:inline-size}
+.head,.foot{display:flex;justify-content:space-between;font:700 15px var(--q);color:#1f6b52}.foot{justify-content:center}
+.lines{display:flex;flex-direction:column;justify-content:space-between;min-height:150cqw;padding:2cqw 0;direction:rtl}
+.lines.short{justify-content:center;gap:2cqw}
+.ln{display:flex;justify-content:center;white-space:nowrap;font-size:5.3cqw;line-height:1.75;direction:rtl}
+.ln.text{font:400 4.6cqw/2 hafs,var(--q);white-space:normal;text-align:center;flex-wrap:wrap;gap:.25em}
+.sura{border:2px solid #b48a2c;background:#eef3e2;text-align:center;font:700 5cqw/1.8 var(--q);color:#1f6b52}
+.basm{text-align:center;font:400 6cqw/1.6 hafs,var(--q)}
+.msg{text-align:center;font:500 15px var(--f);padding:40px 10px}
+</style>
+</head>
+<body>
+<a class="home-chip" href="page1.html">الرئيسية</a>
+<div class="ms-bar"><select id="sura" aria-label="السورة"></select><input id="pn" type="number" min="1" max="604" aria-label="رقم الصفحة"><button id="mark">حفظ علامة</button><button id="goMark">روح للعلامة</button></div>
+<article class="page" id="page"><div class="inner"><div class="head"><span id="hs"></span><span id="hj"></span></div><div class="lines" id="lines"></div><div class="foot" id="ft"></div></div></article>
+<div class="ms-bar"><button id="prev">الصفحة السابقة</button><button id="next">الصفحة التالية</button></div>
+<script>
+const $=i=>document.getElementById(i),API='https://api.quran.com/api/v4',ar=n=>Number(n).toLocaleString('ar-EG',{useGrouping:false});
+const get=k=>{try{return +localStorage.getItem(k)}catch(e){return 0}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let page=get('ms_last')||1,S=[],token=0;const fonts={};
+async function json(u){let c;try{c=await caches.open('mushaf-cache');const h=await c.match(u);if(h)return h.json()}catch(e){}
+ const r=await fetch(u);if(!r.ok)throw 0;c&&c.put(u,r.clone());return r.json()}
+function font(p){return fonts[p]||(fonts[p]=new FontFace('p'+p,`url(https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p${p}.woff2)`).load().then(f=>{document.fonts.add(f);return true}).catch(()=>{delete fonts[p];return false}))}
+async function chapters(){if(S.length)return;S=(await json(API+'/chapters?language=ar')).chapters;
+ S.forEach(c=>$('sura').add(new Option(c.id+'. '+c.name_arabic,c.pages[0])))}
+function el(cls,text){const d=document.createElement('div');d.className=cls;d.textContent=text||'';return d}
+async function show(p){page=Math.min(604,Math.max(1,p||1));set('ms_last',page);$('pn').value=page;const my=++token,L=$('lines');
+ L.replaceChildren(el('msg','جارٍ تحميل الصفحة…'));
+ try{await chapters();
+  const [data,qcf]=await Promise.all([json(`${API}/verses/by_page/${page}?words=true&mushaf=1&per_page=50&word_fields=code_v2,text_qpc_hafs,line_number`),font(page)]);
+  if(my!==token)return;
+  const lines={},starts={};let lastSura=1;
+  for(const v of data.verses){const [s,a]=v.verse_key.split(':').map(Number);lastSura=s;
+   for(const w of v.words){(lines[w.line_number]=lines[w.line_number]||[]).push(w)}
+   if(a===1)starts[v.words[0].line_number]=s}
+  const max=page<3?8:15;L.className='lines'+(page<3?' short':'');L.replaceChildren();
+  for(let i=1;i<=max;i++){
+   if(lines[i]){const d=el('ln'+(qcf?'':' text'));if(qcf){d.style.fontFamily='p'+page;d.textContent=lines[i].map(w=>w.code_v2).join('')}else lines[i].forEach(w=>{const s=document.createElement('span');s.textContent=w.text_qpc_hafs;d.appendChild(s)});L.appendChild(d);continue}
+   let j=i;while(j<=max&&!lines[j])j++;
+   const s=j<=max?starts[j]:lastSura+1,gap=j-i;if(!s||s>114){i=j-1;continue}
+   const head=()=>L.appendChild(el('sura','سورة '+S[s-1].name_arabic)),basm=()=>L.appendChild(el('basm','\uFDFD'));
+   if(s===1||s===9)head();else if(gap>=2){head();basm()}else if(j===2)basm();else head();
+   i=j-1}
+  const f=data.verses[0],c=+f.verse_key.split(':')[0];$('hs').textContent='سورة '+S[c-1].name_arabic;$('hj').textContent='الجزء '+ar(f.juz_number);$('ft').textContent=ar(page);
+  $('sura').value=S[c-1].pages[0];
+  if(page<604)font(page+1)
+ }catch(e){if(my===token)L.replaceChildren(el('msg','الصفحة ما اتحملتش. اتأكد من الإنترنت وقلّب الصفحة تاني.'))}}
+$('next').onclick=()=>show(page+1);$('prev').onclick=()=>show(page-1);
+$('pn').onchange=e=>show(+e.target.value);$('sura').onchange=e=>show(+e.target.value);
+$('mark').onclick=()=>{set('ms_mark',page);$('mark').textContent='اتحفظت صفحة '+ar(page)};$('goMark').onclick=()=>show(get('ms_mark')||page);
+let x=null;$('page').addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+$('page').addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>60)show(page+(d>0?1:-1))});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(page+1);if(e.key==='ArrowRight')show(page-1)});
+show(page);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,122 +1,73 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>إذاعة القرآن الكريم | خالص لله</title>
-        <meta name="theme-color" content="#0e1411">
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="theme.css">
-    <script src="fx.js" defer></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>الإذاعات الإسلامية | خالص لوجه الله</title><meta name="theme-color" content="#0e1411">
+<link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="app-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+.rd{max-width:760px;margin:0 auto;padding-bottom:170px}.rd h1{font-size:clamp(30px,8vw,52px)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.chips button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px var(--f);cursor:pointer}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chips small{font:400 11px var(--f);opacity:.65}svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.av{flex:none;width:48px;height:48px;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:var(--hover)}.st.on .av{background:#0e1411;color:#c6f432}.st span:last-child{flex:1}
+.sl{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:#f4f6f1;position:relative;font:500 11px var(--f);min-width:44px}.sl select{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;cursor:pointer}
+#q{width:100%;padding:13px 16px;margin-bottom:12px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:400 16px var(--f)}
+.st{display:flex;width:100%;text-align:right;align-items:center;gap:14px;padding:10px 14px;margin-bottom:8px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 15px var(--f);cursor:pointer}.st.on{background:var(--lime);color:#0e1411;border-color:var(--lime)}
+.rbar{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:740px;margin:auto;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:26px;background:var(--dk);color:#f4f6f1;box-shadow:0 10px 30px #0005}
+.rbar div{flex:1;min-width:0}.rbar b{display:block;font:600 15px var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbar small{color:#9aa59d}
+#pp{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--lime);cursor:pointer;display:grid;place-items:center}#pp::before{content:"";width:26px;height:26px;background:#0e1411;-webkit-mask:var(--i-play) center/contain no-repeat;mask:var(--i-play) center/contain no-repeat}#pp.on::before{-webkit-mask-image:var(--i-pause);mask-image:var(--i-pause)}
+</style>
 </head>
-<body class="p-radio">
-    <a class="home-chip" href="page1.html">الرئيسية</a>
-
-    <div class="radio-card" id="mainCard">
-        <div class="selector-container">
-            <button id="btn-egypt" class="station-btn active" onclick="switchStation('egypt')">مصر</button>
-            <button id="btn-saudi" class="station-btn" onclick="switchStation('saudi')">السعودية</button>
-            <button id="btn-tafseer" class="station-btn" onclick="switchStation('tafseer')">التفسير</button>
-        </div>
-
-        <div class="icon-circle" id="station-icon">🇪🇬</div>
-        <h1 id="station-name">إذاعة القرآن الكريم من القاهرة</h1>
-        <p id="status-text">جاهز للتشغيل</p>
-
-        <div class="visualizer" id="visualizer">
-            <div class="bar" style="animation-delay: 0s"></div>
-            <div class="bar" style="animation-delay: 0.1s"></div>
-            <div class="bar" style="animation-delay: 0.2s"></div>
-            <div class="bar" style="animation-delay: 0.3s"></div>
-            <div class="bar" style="animation-delay: 0.4s"></div>
-        </div>
-
-        <audio id="radio" preload="none" crossorigin="anonymous"></audio>
-
-        <button class="play-btn" id="playBtn">
-            <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-
-        <div class="volume-container">
-            <span style="font-size: 14px;">🔈</span>
-            <input type="range" id="volRange" min="0" max="1" step="0.05" value="0.8">
-            <span style="font-size: 14px;">🔊</span>
-        </div>
-    </div>
-
-    <script>
-        const audio = document.getElementById('radio');
-        const playBtn = document.getElementById('playBtn');
-        const playIcon = document.getElementById('playIcon');
-        const statusText = document.getElementById('status-text');
-        const stationName = document.getElementById('station-name');
-        const stationIcon = document.getElementById('station-icon');
-        const mainCard = document.getElementById('mainCard');
-        const volRange = document.getElementById('volRange');
-
-        let isPlaying = false;
-        let currentStation = 'egypt';
-
-        const streams = {
-            egypt: "https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8",
-            saudi: "https://n09.radiojar.com/4wqre23fytzuv",
-            tafseer: "https://serverkw.quran-uni.com:8202/;*.mp3"
-        };
-
-        const stationData = {
-            egypt: { name: "إذاعة القرآن الكريم من القاهرة", icon: "🇪🇬" },
-            saudi: { name: "إذاعة القرآن الكريم من المملكة", icon: "🇸🇦" },
-            tafseer: { name: "تفسير القرآن - الشيخ الشعراوي", icon: "🎙️" }
-        };
-
-        function switchStation(station) {
-            if (currentStation === station) return;
-            currentStation = station;
-
-            document.querySelectorAll('.station-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(`btn-${station}`).classList.add('active');
-
-            stationName.innerText = stationData[station].name;
-            stationIcon.innerText = stationData[station].icon;
-
-            if (isPlaying) {
-                startAudio();
-            }
-        }
-
-        function startAudio() {
-            statusText.innerText = "جاري الاتصال...";
-            audio.pause();
-            audio.src = streams[currentStation] + "?ts=" + Date.now();
-            audio.load();
-            
-            audio.play().then(() => {
-                playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-                mainCard.classList.add('playing');
-                statusText.innerText = "متصل الآن";
-                isPlaying = true;
-            }).catch(err => {
-                statusText.innerText = "فشل! اضغط مرة أخرى";
-                isPlaying = false;
-                mainCard.classList.remove('playing');
-            });
-        }
-
-        function stopAudio() {
-            audio.pause();
-            audio.src = "";
-            playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-            mainCard.classList.remove('playing');
-            statusText.innerText = "تم إيقاف البث";
-            isPlaying = false;
-        }
-
-        playBtn.addEventListener('click', () => {
-            if (!isPlaying) startAudio(); else stopAudio();
-        });
-
-        volRange.addEventListener('input', (e) => audio.volume = e.target.value);
-    </script>
+<body>
+<a class="home-chip" href="page1.html">الرئيسية</a>
+<main class="rd"><h1>الإذاعات الإسلامية</h1>
+<div class="chips" id="cats"></div><input id="q" type="search" placeholder="دوّر على إذاعة أو قارئ" aria-label="دوّر على إذاعة"><div id="list"></div><p id="note" role="status"></p></main>
+<div class="rbar"><button id="pp" aria-label="تشغيل أو إيقاف"></button><div><b id="nm"></b><small id="stt" role="status">جاهز للتشغيل</small></div><label class="sl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.500 8.500 0 1 0 20 14.500z"/></svg><span id="left">المؤقت</span><select id="sleep" aria-label="مؤقت النوم"><option value="0">من غير مؤقت</option><option value="15">١٥ دقيقة</option><option value="30">نص ساعة</option><option value="45">٤٥ دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونص</option></select></label></div>
+<audio id="radio" preload="none" playsinline></audio>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),au=$('radio');
+const CATS={quran:'القرآن الكريم',readers:'إذاعات القراء',tafsir:'التفسير',sunnah:'السنة والسيرة',lectures:'دروس وأذكار',haramain:'قنوات مباشرة'};
+const P={quran:'M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13',readers:'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6',tafsir:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 8h6M9 12h6',sunnah:'M4 20h16M6 20v-7a6 6 0 0 1 12 0v7M12 7V3M10 20v-4a2 2 0 0 1 4 0v4',lectures:'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3z',haramain:'M5 9h14v11H5zM5 9l7-4 7 4M5 13h14'};
+const icon=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[c]}"/></svg>`;
+let list=[
+ {c:'quran',n:'إذاعة القرآن الكريم من القاهرة',u:'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8'},
+ {c:'quran',n:'إذاعة القرآن الكريم من السعودية',u:'https://n09.radiojar.com/4wqre23fytzuv'},
+ {c:'tafsir',n:'تفسير الشيخ الشعراوي',u:'https://serverkw.quran-uni.com:8202/;*.mp3'},
+ {c:'haramain',n:'قناة القرآن الكريم (صوت)',u:'https://win.holol.com/live/quran/playlist.m3u8'},
+ {c:'haramain',n:'قناة السنة النبوية (صوت)',u:'https://win.holol.com/live/sunnah/playlist.m3u8'}];
+let cat='quran',cur=list[0],want=false,hls=null,tries=0,timer=0;
+try{const s=localStorage.getItem('rd_last');if(s){cur=JSON.parse(s);cat=cur.c}}catch(e){}
+const status=t=>$('stt').textContent=t;
+function render(){$('cats').replaceChildren(...Object.entries(CATS).map(([id,n])=>{const b=document.createElement('button');b.className=id===cat?'on':'';b.setAttribute('aria-pressed',id===cat);b.innerHTML=`${icon(id)}<span>${n}</span><small>${list.filter(s=>s.c===id).length.toLocaleString('ar-EG')}</small>`;b.onclick=()=>{cat=id;$('q').value='';render()};return b}));
+ const q=$('q').value.trim(),items=list.filter(s=>q?s.n.includes(q):s.c===cat);
+ $('list').replaceChildren(...items.map(s=>{const b=document.createElement('button'),av=document.createElement('span'),t=document.createElement('span');b.className='st'+(s.u===cur.u?' on':'');av.className='av';av.innerHTML=icon(P[s.c]?s.c:'quran');t.textContent=s.n;
+  b.append(av,t);b.onclick=()=>{cur=s;tries=0;try{localStorage.setItem('rd_last',JSON.stringify(s))}catch(e){}play();render()};return b}));
+ if(!items.length)$('list').textContent='مفيش إذاعات هنا';$('nm').textContent=cur.n}
+function drop(){clearTimeout(timer);if(hls){hls.destroy();hls=null}}
+function play(){drop();want=true;status('جاري الاتصال…');au.pause();
+ const go=()=>au.play().catch(e=>{if(e.name==='NotAllowedError'){want=false;status('دوس على زر التشغيل')}});
+ if(cur.u.includes('.m3u8')&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)retry()});hls.loadSource(cur.u);hls.attachMedia(au)}else{au.src=cur.u;au.load()}
+ go();
+ if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:cur.n,artist:'خالص لوجه الله',artwork:[{src:'app-512.png',sizes:'512x512',type:'image/png'}]})}}
+function stop(){want=false;drop();au.pause();au.removeAttribute('src');au.load();status('تم الإيقاف')}
+function retry(){if(!want)return;clearTimeout(timer);if(tries>=5){stop();status('السيرفر مش متاح دلوقتي، جرّب إذاعة تانية');return}tries++;status('بحاول أتصل تاني…');timer=setTimeout(play,1500*tries)}
+au.onplaying=()=>{tries=0;clearTimeout(timer);$('pp').classList.add('on');status('بث مباشر')};
+au.onpause=()=>{$('pp').classList.remove('on');if(want&&!au.ended&&au.readyState>2){want=false;drop();status('متوقف')}};
+au.onwaiting=()=>{if(want){status('جاري التحميل…');clearTimeout(timer);timer=setTimeout(retry,12000)}};
+au.onerror=au.onended=retry;
+addEventListener('online',()=>{if(want)play()});
+$('pp').onclick=()=>want?stop():(tries=0,play());$('q').oninput=render;
+if('mediaSession' in navigator){navigator.mediaSession.setActionHandler('play',play);navigator.mediaSession.setActionHandler('pause',stop)}
+let end=0;
+function sleepTick(){if(!end)return;const s=Math.ceil((end-Date.now())/1000);if(s<=0){end=0;stop();status('المؤقت خلص، نوم الهنا');$('sleep').value='0';$('left').textContent='المؤقت';return}$('left').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+$('sleep').onchange=e=>{const m=+e.target.value;end=m?Date.now()+m*60000:0;$('left').textContent='المؤقت';sleepTick()};
+setInterval(sleepTick,1000);au.addEventListener('timeupdate',sleepTick);
+render();
+fetch('https://mp3quran.net/api/v3/radios?language=ar').then(r=>r.json()).then(j=>{
+ list=list.concat(j.radios.map(r=>{const n=r.name.trim();return{n,u:r.url,c:/تفسير|تدبر/.test(n)?'tafsir':/صحيح|السيرة|الصحابة|قصص|الأنبياء|رياض الصالحين|حديث|السنة/.test(n)?'sunnah':/فتاو|أذكار|الأذكار|الرقية|دروس|محاضر|فضل/.test(n)?'lectures':'readers'}}));render()})
+.catch(()=>$('note').textContent='باقي الإذاعات ما اتحملتش. اتأكد من الإنترنت وافتح الصفحة تاني.');
+</script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khalis-lillah-v21'; // تحديث لـ v12
+const CACHE_NAME = 'khalis-lillah-v22'; // تحديث لـ v12
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const STATIC_ASSETS = [
   './ebtehalat.html',
   './manifest.json',
   './theme.css',
+  './prayer.html',
   './fx.js',
   './hadeth.html',
   './moorning.html',
@@ -17,6 +18,7 @@ const STATIC_ASSETS = [
   './salah.html',
   './icon-192.png',
   './icon-512.png',
+  './mushaf.html',
   './widget.html' // ضفنا ملف الودجت هنا
 ];
 
@@ -32,7 +34,7 @@ self.addEventListener('install', (event) => {
 
 // تفعيل وتنظيف الكاش القديم مع حماية ملفات الصوت المستقبلية
 self.addEventListener('activate', (event) => {
-  const KEEPLIST = [CACHE_NAME]; 
+  const KEEPLIST = [CACHE_NAME, 'mushaf-cache', 'adhan-cache']; 
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
@@ -49,6 +51,12 @@ self.addEventListener('activate', (event) => {
 // التعامل مع الطلبات (Fetch)
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
+
+  // خطوط المصحف تتحفظ للقراءة بدون نت
+  if (url.includes('verses.quran.foundation/fonts')) {
+    event.respondWith(caches.open('mushaf-cache').then(c => c.match(event.request).then(h => h || fetch(event.request).then(r => { if (r.ok) c.put(event.request, r.clone()); return r; }))));
+    return;
+  }
 
   // استثناء الراديو والصوتيات من الكاش
   if (

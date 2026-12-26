@@ -26,4 +26,8 @@ if(fp&&au){au.addEventListener('play',()=>b.classList.add('playing'));['pause','
  const im=$('fullPlayingImg');new MutationObserver(()=>fp.style.setProperty('--art',`url("${im.src}")`)).observe(im,{attributes:true,attributeFilter:['src']});
  new MutationObserver(()=>b.classList.toggle('pexp',fp.classList.contains('open'))).observe(fp,{attributes:true,attributeFilter:['class']});
  document.addEventListener('click',e=>{if(b.classList.contains('pexp')&&!e.target.closest('.full-player,.mini-player'))closeFullPlayer()})}
+
+/* next prayer on home */
+const np=$('nextP');if(np){const N={Fajr:'الفجر',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'},tm=(s,add)=>{const[h,m]=s.split(' ')[0].split(':'),d=new Date();d.setDate(d.getDate()+add);d.setHours(+h,+m,0,0);return d};
+ const u=()=>{try{const c=JSON.parse(localStorage.getItem('pz_cache'));if(!c)return;const now=new Date();let nx=null;for(const k in N){const d=tm(c.t[k],0);if(d>now){nx={k,d};break}}if(!nx)nx={k:'Fajr',d:tm(c.t.Fajr,1)};const s=Math.round((nx.d-now)/1000),p=n=>String(n).padStart(2,'0');np.textContent=`${N[nx.k]} بعد ${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`}catch(e){}};u();setInterval(u,1000)}
 })();
