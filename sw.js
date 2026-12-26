@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khalis-lillah-v22'; // تحديث لـ v12
+const CACHE_NAME = 'khalis-lillah-v23'; // تحديث لـ v12
 const STATIC_ASSETS = [
   './',
   './index.html',
