@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><script src="app-bridge.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>الرئيسية | خالص لوجه الله</title>
@@ -16,9 +16,9 @@
     <link rel="prefetch" href="radio.html">
     <link rel="prefetch" href="ebtehalat.html">
 
-        <meta name="theme-color" content="#0e1411">
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+        <meta name="theme-color" content="#0f3b34">
+    
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="theme.css">
     <script src="fx.js" defer></script>
 </head>
@@ -35,10 +35,11 @@
     <a href="azkar.html" class="tab t2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><circle cx="18" cy="8" r="1.8"/><circle cx="18" cy="15" r="1.8"/><circle cx="12" cy="19" r="1.8"/><circle cx="6" cy="15" r="1.8"/><circle cx="6" cy="8" r="1.8"/><path d="M12 19v3"/></svg></span><span class="ar" aria-hidden="true"></span><span><b>الأذكار</b><small>حصن المسلم اليومي</small></span></a>
     <a href="ebtehalat.html" class="tab t3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></span><span class="ar" aria-hidden="true"></span><span><b>الابتهالات والمدائح</b><small>أناشيد مختارة</small></span></a>
     <a href="radio.html" class="tab t4"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M7 8l9-4M8 14h.01M12 13h6M12 16h6"/></svg></span><span class="ar" aria-hidden="true"></span><span><b>الإذاعات المباشرة</b><small>بث على مدار الساعة</small></span></a>
-  <a href="prayer.html" class="tab t5"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7M12 7V3m-1.2 1.4h2.4M9.5 20v-4a2.5 2.5 0 0 1 5 0v4"/></svg></span><span class="ar" aria-hidden="true"></span><span><b>مواقيت الصلاة والرقية</b><small id="nextP">افتح الصفحة لتحديد موقعك والأذان</small></span></a>
+  <a href="prayer.html" class="tab t5"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7M12 7V3m-1.2 1.4h2.4M9.5 20v-4a2.5 2.5 0 0 1 5 0v4"/></svg></span><span class="ar" aria-hidden="true"></span><span><b>مواقيت الصلاة</b><small id="nextP">افتح الصفحة لتحديد موقعك والأذان</small></span></a>
+  <a href="ruqya.html" class="tab t5"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20v-7a6 6 0 0 1 12 0v7M12 7V3m-1.2 1.4h2.4M9.5 20v-4a2.5 2.5 0 0 1 5 0v4"/></svg></span><span class="ar" aria-hidden="true"></span><span><b>الرقية الشرعية</b><small>آيات وأدعية الشفاء</small></span></a>
   </main>
   <section class="pz-ad" id="hzSet"></section>
-  <a class="pz-btn hz-link" href="reciters.html">كل القراء: المصحف كامل</a>
+  <a class="pz-btn hz-link" href="index1.html">كل القراء: المصحف كامل</a>
   <div class="credit">✦ تم إعداده بواسطة م/ حسن صبيح ✦</div>
 </div>
 
@@ -72,7 +73,7 @@
   <button type="button" class="pz-btn" id="fbX">إلغاء</button>
 </dialog>
 <style>
-#fbOpen{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20;width:58px;height:58px;border-radius:50%;border:0;background:var(--lime);color:#0e1411;display:grid;place-items:center;box-shadow:0 8px 24px #0005;cursor:pointer}
+#fbOpen{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20;width:58px;height:58px;border-radius:50%;border:0;background:var(--lime);color:#0f3b34;display:grid;place-items:center;box-shadow:0 8px 24px #0005;cursor:pointer}
 #fbOpen svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .credit{padding-bottom:80px}
 #fb{width:min(440px,calc(100% - 24px));max-height:90dvh;border:1px solid var(--line);border-radius:28px;padding:20px;background:var(--surface);color:var(--ink);font-family:var(--f)}
@@ -91,5 +92,18 @@ $('fbSend').onclick=()=>{const t=$('fbText').value.trim();if(!t){$('fbErr').text
  const msg=['*'+kind+'*','من موقع: خالص لوجه الله','الاسم: '+(name||'غير مذكور'),'التاريخ: '+new Date().toLocaleString('ar-EG'),'','الرسالة:',t].join('\n');
  window.open('https://wa.me/201067367119?text='+encodeURIComponent(msg),'_blank','noopener');d.close();$('fbText').value=''}})();
 </script>
-</body>
+<script>
+(()=>{const s=document.getElementById('hzSet');if(!window.Android||window.isWeb){s.hidden=true;return}
+const c=JSON.parse(Android.zikr());
+s.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><b>تذكير الأذكار</b><p>إشعار بذكر كل فترة</p></div><button class="sw" id="zOn" role="switch" aria-label="تذكير الأذكار"></button></div>
+<div class="pz-btns" style="align-items:center"><label>كل <select id="zMin" class="pz-btn"><option value="15">ربع ساعة</option><option value="30">نص ساعة</option><option value="60">ساعة</option><option value="120">ساعتين</option><option value="180">3 ساعات</option></select></label><button class="pz-btn" id="zTest">جرّب إشعار</button></div>
+<label style="display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px"><input type="checkbox" id="zQ" style="width:22px;height:22px"> بدون تذكير من 11 بالليل لـ 6 الصبح</label>
+<div class="pz-btns"><button class="pz-btn pri" id="wAdd">➕ ضيف مواقيت الصلاة على الشاشة الرئيسية</button></div><p id="wMsg" role="status"></p>`;
+const $=i=>document.getElementById(i);let on=c.on;$('zMin').value=c.min;$('zQ').checked=c.quiet;
+const show=()=>$('zOn').setAttribute('aria-checked',on),save=()=>{show();Android.setZikr(on,+$('zMin').value,$('zQ').checked)};show();
+$('zOn').onclick=()=>{on=!on;if(on)Android.askNotifications();save()};$('zMin').onchange=save;$('zQ').onchange=save;
+$('zTest').onclick=()=>{Android.askNotifications();Android.testZikr()};
+$('wAdd').onclick=()=>{$('wMsg').textContent=Android.addWidget()?'وافق على الإضافة في النافذة اللي هتظهر.':'موبايلك مش بيدعم الإضافة من هنا. دوس مطولًا على الشاشة الرئيسية، واختار «الأدوات»، وبعدين «خالص لله».'}})();
+</script>
+<link rel="stylesheet" href="skin.css"></body>
 </html>

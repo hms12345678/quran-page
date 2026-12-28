@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><script src="app-bridge.js"></script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>المصحف الشريف | خالص لوجه الله</title>
-<link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#0e1411">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600&display=swap">
+<link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#0f3b34">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="theme.css">
 <style>
 @font-face{font-family:hafs;src:url(https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2) format('woff2')}
@@ -68,5 +68,5 @@ addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(page+1);if(e.key==='A
 show(page);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-</body>
+<link rel="stylesheet" href="skin.css"></body>
 </html>

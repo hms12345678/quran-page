@@ -1,110 +1,35 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>مواقيت الصلاة والرقية | خالص لوجه الله</title>
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#0e1411">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="theme.css">
-    <script src="fx.js" defer></script>
-</head>
-<body class="p-prayer p-zikr">
-<a class="home-chip" href="page1.html">الرئيسية</a>
-<header class="hero1"><h1>مواقيت الصلاة</h1><p id="loc">جاري تحديد موقعك…</p></header>
-<div class="pz-tabs" role="tablist"><button class="on" data-t="times" role="tab">المواقيت والأذان</button><button data-t="ruq" role="tab">الرقية الشرعية</button></div>
-
-<section id="times">
-  <div class="pz-hero">
-    <small>الصلاة القادمة</small>
-    <div class="pz-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" id="ring" cx="50" cy="50" r="46" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
-      <div><div id="nName">--</div><div id="nCount">--:--:--</div><small id="nTime"></small></div></div>
-    <span class="pill" id="hij" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#c9d2cc"></span>
-  </div>
-  <div class="pz-ad">
-    <div><b>الأذان التلقائي</b><p id="adSt">مقفول — فعّله ليشتغل الأذان في وقته</p></div>
-    <div class="pz-btns"><button class="pz-btn pri" id="adOn">تفعيل</button><button class="pz-btn" id="adTest">جرّب الصوت</button><button class="pz-btn" id="adStop" hidden>إيقاف الأذان</button></div>
-    <p class="pz-hint" id="adHint">الأذان بيشتغل طول ما الصفحة مفتوحة والشاشة شغالة. المتصفح مش بيسمح بتشغيل صوت والصفحة مقفولة.</p>
-  </div>
-  <div class="pz-ad"><b>صوت المؤذن</b><div class="vp" id="muz"></div><p>دوس على الاسم تختاره، و«جرّب الصوت» تسمعه. الفجر له أذان مستقل بصوت مالك شيبه.</p></div>
-  <div class="pz-list" id="plist"></div>
-  <div class="pz-set"><button class="pz-btn" id="locBtn">تحديث موقعي (GPS)</button>
-    <label>طريقة الحساب <select id="meth"><option value="5">الهيئة المصرية العامة للمساحة</option><option value="4">أم القرى</option><option value="3">رابطة العالم الإسلامي</option><option value="2">أمريكا الشمالية</option></select></label></div>
-</section>
-
-<section id="ruq" hidden>
-  <div class="pz-note">الرقية الشرعية قراءة القرآن والأدعية الثابتة بنية الشفاء مع التوكل على الله. تُقرأ على النفس أو على المريض، ولا تغني عن مراجعة الطبيب عند المرض.</div>
-  <div class="pz-ad"><b>استمع للرقية بصوت</b><div class="vp" id="qari"></div><div class="pz-btns"><button class="pz-btn pri" id="rqPlay">تشغيل آيات الرقية</button><button class="pz-btn" id="rqStop">إيقاف</button></div><p id="rqSt">الصوت لآيات القرآن (الفاتحة، آية الكرسي، خواتيم البقرة، المعوذات). الأدعية بتتقرأ من الكروت.</p></div>
-  <div class="zikr-container" id="ruqList"></div>
-</section>
-
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><script src="app-bridge.js"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مواقيت الصلاة</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="deen.css"></head><body><div class="wrap">
+<header class="hero" id="hero"><div class="top"><a class="home" href="page1.html">الرئيسية</a><span id="hij"></span></div>
+<div class="arch"><div>الصلاة القادمة</div><h1 id="nName">…</h1><div class="count" id="nCount">--:--:--</div><div id="nTime"></div></div><svg class="mosque" viewBox="0 0 400 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 86V66H30V22l6-14 6 14v44h48V54q0-24 28-30v-8h2v8q28 6 28 30v12h20V48q0-30 30-38h4q30 8 30 38v18h20V54q0-24 28-30v-8h2v8q28 6 28 30v12h28V22l6-14 6 14v44H400v20z"/></svg></header>
+<div class="card" id="list"></div>
+<div class="card"><h2>الأذان</h2><p id="st"></p><div class="btns"><button class="btn pri" id="adOn"></button><button class="btn" id="adTest">جرّب الصوت</button><button class="btn" id="adStop">إيقاف الصوت</button><button class="btn" id="bg">جرّب أذان الخلفية</button><button class="btn" id="bat">إعدادات البطارية</button></div></div>
+<div class="card"><h2>صوت المؤذن</h2><div class="vp" id="muz"></div></div>
+<div class="card"><h2>الموقع والحساب</h2><p id="loc"></p><div class="btns"><button class="btn" id="gps">تحديث موقعي</button><select id="meth" aria-label="طريقة الحساب"><option value="5">الهيئة المصرية</option><option value="4">أم القرى</option><option value="3">رابطة العالم الإسلامي</option><option value="2">أمريكا الشمالية</option></select></div></div>
+<a class="card link" href="ruqya.html">الرقية الشرعية</a></div>
 <script>
-const NAMES={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'},PR=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-const $=id=>document.getElementById(id),LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-let T=null,H=null,pos=LS('pz_pos')||{lat:30.0444,lon:31.2357,n:'القاهرة (افتراضي)'},method=LS('pz_m')||5,on=LS('pz_on')||{Fajr:1,Dhuhr:1,Asr:1,Maghrib:1,Isha:1},master=!!LS('pz_master'),lastDay=new Date().getDate();
-const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),pad=n=>String(n).padStart(2,'0');
-const at=(k,add=0)=>{const[h,m]=T[k].split(' ')[0].split(':'),d=new Date();d.setDate(d.getDate()+add);d.setHours(+h,+m,0,0);return d};
-const f12=d=>d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'});
-async function load(){const d=new Date(),ds=pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear(),c=LS('pz_cache');
- if(c&&c.ds===ds&&c.m==method&&Math.abs(c.lat-pos.lat)<.05&&Math.abs(c.lon-pos.lon)<.05){T=c.t;H=c.h}
- else try{const j=await(await fetch(`https://api.aladhan.com/v1/timings/${ds}?latitude=${pos.lat}&longitude=${pos.lon}&method=${method}`)).json();T=j.data.timings;H=j.data.date.hijri;LS('pz_cache',{ds,m:method,lat:pos.lat,lon:pos.lon,t:T,h:H})}
- catch(e){if(c){T=c.t;H=c.h}else{$('loc').textContent='محتاج إنترنت أول مرة لتحميل المواقيت';return}}
- $('loc').textContent=pos.n+' · '+f12(new Date()).replace(/^/,'');
- $('hij').textContent=H.day+' '+H.month.ar+' '+H.year+' هـ';draw()}
-function draw(){const L=$('plist');L.innerHTML='';Object.keys(NAMES).forEach(k=>{const r=document.createElement('div');r.className='pz-row';r.dataset.k=k;r.innerHTML=`<b>${NAMES[k]}</b><time>${f12(at(k))}</time>`+(PR.includes(k)?`<button class="sw" role="switch" aria-label="أذان ${NAMES[k]}" aria-checked="${!!on[k]}"></button>`:'<span style="width:46px"></span>');
- const s=r.querySelector('.sw');s&&(s.onclick=()=>{on[k]=on[k]?0:1;LS('pz_on',on);s.setAttribute('aria-checked',!!on[k])});L.appendChild(r)})}
-function tick(){if(!T)return;const now=new Date();if(now.getDate()!==lastDay){lastDay=now.getDate();load();return}
- let nx=null,pv=null;for(const k of PR){const t=at(k);if(t>now){nx={k,t};break}pv=at(k)}
- if(!nx){nx={k:'Fajr',t:at('Fajr',1)}}if(!pv)pv=at('Isha',-1);
- const s=Math.max(0,Math.round((nx.t-now)/1000));$('nName').textContent=NAMES[nx.k];$('nCount').textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);$('nTime').textContent='الساعة '+f12(nx.t);
- $('ring').style.strokeDashoffset=289*(1-Math.min(1,Math.max(0,(now-pv)/(nx.t-pv))));
- document.querySelectorAll('.pz-row').forEach(r=>r.classList.toggle('next',r.dataset.k===nx.k));
- if(master)for(const k of PR){const t=at(k);if(on[k]&&now>=t&&now-t<90000&&LS('pz_done')!==dk(now)+k){LS('pz_done',dk(now)+k);play(k)}}}
-// adhan audio
-const a=new Audio();a.preload='auto';const blobs={};
-async function pre(f){try{const c=await caches.open('adhan-cache');let h=await c.match(f);if(!h){const n=await fetch(f);if(n.ok){await c.put(f,n.clone())}}}catch(e){}try{const r=await fetch(f);if(r.ok)blobs[f]=URL.createObjectURL(await r.blob())}catch(e){}}
-function chime(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,.55,1.1].forEach((d,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=[523,659,784][i];o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.4,c.currentTime+d+.05);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d+1.2);o.start(c.currentTime+d);o.stop(c.currentTime+d+1.3)})}catch(e){}$('adHint').textContent='ملف الأذان ما اشتغلش، فشغّلت نغمة تنبيه بدله. اتأكد إن فولدر adhan مرفوع مع الموقع.'}
-function play(k){stopAd();const f=k==='Fajr'?'adhan/fajr.mp3':vf();a.onerror=chime;a.src=blobs[f]||f;a.play().then(()=>$('adStop').hidden=false).catch(chime);
- a.onended=()=>$('adStop').hidden=true;
- if('Notification' in window&&Notification.permission==='granted'){const o={body:'حيّ على الصلاة',icon:'icon-192.png',tag:k,vibrate:[200,100,200]};navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('حان الآن موعد صلاة '+NAMES[k],o)).catch(()=>new Notification('حان الآن موعد صلاة '+NAMES[k],o)):new Notification('حان الآن موعد صلاة '+NAMES[k],o)}}
-function stopAd(){a.pause();a.currentTime=0;$('adStop').hidden=true}
-function unlock(){a.muted=true;a.src=blobs[vf()]||vf();a.play().then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})}
-let wl=null;async function wake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
-function ui(){$('adOn').textContent=master?'إيقاف التفعيل':'تفعيل';$('adOn').classList.toggle('pri',!master);$('adSt').textContent=master?'شغال ✓ — سيب الصفحة مفتوحة والشاشة شغالة':'مقفول — فعّله ليشتغل الأذان في وقته'}
-$('adOn').onclick=()=>{master=!master;LS('pz_master',master);ui();if(master){unlock();wake();pre(vf());pre('adhan/fajr.mp3');if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}else{wl&&wl.release();stopAd()}};
-$('adTest').onclick=()=>{unlock();setTimeout(()=>play('Dhuhr'),150)};$('adStop').onclick=stopAd;
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&master)wake()});
-document.addEventListener('pointerdown',()=>{if(master){unlock();wake()}},{once:true});
-if(master){pre(vf());pre('adhan/fajr.mp3')}
-
-// voices
-const MUZ={refaat:'الشيخ محمد رفعت',abdulbasit:'الشيخ عبد الباسط',minshawi:'الشيخ المنشاوي',makkah:'أذان الحرم المكي',alafasy:'مشاري العفاسي',qatami:'ناصر القطامي',zahrani:'منصور الزهراني'};
-const QARI={alafasy:['مشاري العفاسي','Alafasy_128kbps'],abdulbasit:['عبد الباسط','Abdul_Basit_Murattal_192kbps'],husary:['الحصري','Husary_128kbps'],minshawi:['المنشاوي','Minshawy_Murattal_128kbps'],sudais:['السديس','Abdurrahmaan_As-Sudais_192kbps']};
-function vf(){const v=LS('pz_voice');return 'adhan/'+(MUZ[v]?v:'refaat')+'.mp3'}
-function picker(box,list,key,def,change){let cur=LS(key);if(!list[cur])cur=def;Object.entries(list).forEach(([id,v])=>{const n=Array.isArray(v)?v[0]:v,b=document.createElement('button');b.type='button';b.className=id===cur?'on':'';
- const av=document.createElement('i');av.textContent=n.replace('الشيخ ','')[0];const im=new Image();im.alt='';im.onload=()=>av.replaceChildren(im);im.src='images/reciters/'+id+'.jpg';
- b.append(av,n);b.onclick=()=>{LS(key,id);box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));change()};box.appendChild(b)})}
-picker($('muz'),MUZ,'pz_voice','refaat',()=>{stopAd();if(master)pre(vf())});
-const qa=new Audio(),AY=['001001','001002','001003','001004','001005','001006','001007','002255','002285','002286','112001','112002','112003','112004','113001','113002','113003','113004','113005','114001','114002','114003','114004','114005','114006'];
-let qi=-1;const qst=t=>$('rqSt').textContent=t;
-function qplay(i){if(i>=AY.length){qstop();qst('انتهت آيات الرقية');return}qi=i;const q=QARI[LS('pz_qari')]||QARI.alafasy;qa.src=`https://everyayah.com/data/${q[1]}/${AY[i]}.mp3`;qst(`${q[0]}: مقطع ${i+1} من ${AY.length}`);qa.play().catch(e=>{if(e.name!=='AbortError')qst('الصوت ما اشتغلش. اتأكد من الإنترنت.')})}
-function qstop(){qi=-1;qa.pause()}
-qa.onended=()=>{if(qi>=0)qplay(qi+1)};qa.onerror=()=>qst('الصوت ما اتحملش. جرّب قارئ تاني.');
-picker($('qari'),QARI,'pz_qari','alafasy',()=>{if(qi>=0)qplay(qi)});
-$('rqPlay').onclick=()=>{stopAd();qplay(0)};$('rqStop').onclick=()=>{qstop();qst('اتوقف')};
-// location + settings
-function gps(auto){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lon:p.coords.longitude,n:'موقعك الحالي'};LS('pz_pos',pos);load()},()=>{if(!auto)$('loc').textContent='ما قدرتش أحدد موقعك. فعّل إذن الموقع للمتصفح'},{timeout:12000})}
-$('locBtn').onclick=()=>gps(false);$('meth').value=method;$('meth').onchange=e=>{method=+e.target.value;LS('pz_m',method);load()};
-document.querySelectorAll('.pz-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pz-tabs button').forEach(x=>x.classList.toggle('on',x===b));$('times').hidden=b.dataset.t!=='times';$('ruq').hidden=b.dataset.t!=='ruq'});
-// ruqyah
-const RUQ=[{"h": "الفاتحة", "t": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾", "s": "ثابتة في رقية اللديغ (متفق عليه)", "c": 3}, {"h": "آية الكرسي", "t": "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ: اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.", "s": "رواه البخاري", "c": 1}, {"h": "خواتيم البقرة", "t": "آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ﴿٢٨٥﴾ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ ﴿٢٨٦﴾", "s": "متفق عليه: «كَفَتَاهُ»", "c": 1}, {"h": "سورة الإخلاص", "t": "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم: قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ.", "s": "المعوذات: رواه البخاري ومسلم", "c": 3}, {"h": "سورة الفلق", "t": "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم: قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ.", "s": "المعوذات: رواه البخاري ومسلم", "c": 3}, {"h": "سورة الناس", "t": "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم: قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ، مَلِكِ ٱلنَّاسِ، إِلَٰهِ ٱلنَّاسِ، مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ، ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ، مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ.", "s": "المعوذات: رواه البخاري ومسلم", "c": 3}, {"h": "أعوذ بكلمات الله التامات", "t": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", "s": "رواه مسلم", "c": 3}, {"h": "رقية النبي ﷺ للمريض", "t": "بِسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ.", "s": "رواه مسلم", "c": 3}, {"h": "دعاء الشفاء", "t": "أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ، وَاشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا.", "s": "متفق عليه", "c": 3}, {"h": "عند الألم في الجسد", "t": "ضَعْ يَدَكَ عَلَى الَّذِي تَأَلَّمَ مِنْ جَسَدِكَ وَقُلْ: بِسْمِ اللَّهِ (٣ مرات)، ثم قُلْ سَبْعَ مَرَّاتٍ: أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ.", "s": "رواه مسلم", "c": 7}, {"h": "عند زيارة المريض", "t": "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ.", "s": "رواه أبو داود والترمذي", "c": 7}];
-RUQ.forEach(i=>{const c=document.createElement('div');c.className='zikr';c.innerHTML=`<strong class="rh">${i.h}</strong>${i.t}<div class="footer-row"><span class="count-label">${i.s}</span><div class="count-badge">${i.c}</div></div>`;
- c.onclick=function(){const b=this.querySelector('.count-badge');let n=parseInt(b.innerText);if(n>0){n--;b.innerText=n;if(navigator.vibrate)navigator.vibrate(40);if(n===0)this.classList.add('done')}};$('ruqList').appendChild(c)});
-ui();load();setInterval(tick,1000);if(!LS('pz_pos'))gps(true);
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body>
-</html>
+const $=i=>document.getElementById(i),get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const NAMES={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'},PR=['Fajr','Dhuhr','Asr','Maghrib','Isha'],MUZ={refaat:'الشيخ محمد رفعت',abdulbasit:'الشيخ عبد الباسط',minshawi:'الشيخ المنشاوي',makkah:'أذان الحرم المكي',alafasy:'مشاري العفاسي',qatami:'ناصر القطامي',zahrani:'منصور الزهراني'};
+const SKY={Fajr:['#0a1a33','#2b4a6b'],Dhuhr:['#1d5f8a','#4f9a9a'],Asr:['#1f6b78','#6a9a6a'],Maghrib:['#6b3f4a','#b9763f'],Isha:['#0b2f3a','#1f6b63']};
+let pos=get('pz_pos',{lat:30.0444,lon:31.2357,n:'القاهرة (افتراضي)'}),method=get('pz_m',5),on=get('pz_on',{Fajr:1,Dhuhr:1,Asr:1,Maghrib:1,Isha:1}),master=!!get('pz_master',false),voice=get('pz_voice','refaat'),T,day;
+if(!MUZ[voice])voice='refaat';
+const at=(k,add=0)=>{const[h,m]=T[k].split(':'),d=new Date();d.setDate(d.getDate()+add);d.setHours(+h,+m,0,0);return d},f12=d=>d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'}),pad=n=>String(n).padStart(2,'0');
+const sync=()=>Android.save(JSON.stringify({master,on,method,voice,n:pos.n,lat:pos.lat,lon:pos.lon}));
+function load(){T=JSON.parse(Android.timings(pos.lat,pos.lon,method));day=new Date().getDate();
+ $('hij').textContent=new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+ $('loc').textContent=pos.n;$('list').replaceChildren(...Object.keys(NAMES).map(k=>{const r=document.createElement('div');r.className='row';r.dataset.k=k;
+  r.innerHTML=`<span class="nm">${NAMES[k]}</span><time>${f12(at(k))}</time>`+(k==='Sunrise'?'<span class="no"></span>':`<button class="sw" role="switch" aria-label="أذان ${NAMES[k]}" aria-checked="${!!on[k]}"></button>`);
+  const s=r.querySelector('.sw');if(s)s.onclick=()=>{on[k]=on[k]?0:1;put('pz_on',on);s.setAttribute('aria-checked',!!on[k]);sync()};return r}));tick();setTimeout(sync,50)}
+function tick(){const now=new Date();if(now.getDate()!==day)return load();let k=PR.find(k=>at(k)>now),t=k?at(k):at('Fajr',1);k=k||'Fajr';
+ const s=Math.max(0,Math.round((t-now)/1000));$('nName').textContent=NAMES[k];$('nCount').textContent=pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60);$('nTime').textContent='الساعة '+f12(t);
+ $('hero').style.setProperty('--a',SKY[k][0]);$('hero').style.setProperty('--b',SKY[k][1]);document.querySelectorAll('.row').forEach(r=>r.classList.toggle('next',r.dataset.k===k))}
+function ui(){$('adOn').textContent=master?'إيقاف الأذان التلقائي':'تفعيل الأذان';$('st').textContent=master?(window.isWeb?'مفعّل، وسيب الصفحة مفتوحة عشان يأذّن':'مفعّل، وهيأذّن حتى لو التطبيق مقفول'):'مقفول. فعّله عشان يأذّن في وقته'}
+const a=new Audio();let lastAd='';
+if(window.isWeb){$('bg').hidden=$('bat').hidden=true;setInterval(()=>{if(!master||!T)return;const now=new Date();for(const k of PR){const d=now-at(k),id=k+now.toDateString();if(on[k]&&d>=0&&d<60000&&lastAd!==id){lastAd=id;a.src='adhan/'+(k==='Fajr'?'fajr':voice)+'.mp3';a.play().catch(()=>{$('st').textContent='دوس «جرّب الصوت» مرة عشان المتصفح يسمح بالأذان'})}}},1000)}
+$('adOn').onclick=()=>{master=!master;put('pz_master',master);ui();sync();if(master)Android.askNotifications()};
+$('adTest').onclick=()=>{a.src='adhan/'+voice+'.mp3';a.play()};$('adStop').onclick=()=>{a.pause();Android.stopAdhan()};
+$('bg').onclick=()=>{Android.askNotifications();Android.testAdhan();$('st').textContent='اقفل الشاشة، الأذان هيشتغل بعد حوالي ٣٠ ثانية'};$('bat').onclick=()=>Android.batterySettings();
+Object.entries(MUZ).forEach(([id,n])=>{const b=document.createElement('button');b.textContent=n;b.className=id===voice?'on':'';b.onclick=()=>{voice=id;put('pz_voice',id);[...$('muz').children].forEach(x=>x.classList.toggle('on',x===b));a.pause();sync()};$('muz').appendChild(b)});
+function gps(quiet){if(!quiet)$('loc').textContent='جاري تحديد موقعك…';navigator.geolocation.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lon:p.coords.longitude,n:'موقعك الحالي'};put('pz_pos',pos);load()},()=>{if(!quiet)$('loc').textContent='ما قدرتش أحدد الموقع، وشغال على: '+pos.n},{timeout:15000,maximumAge:600000})}
+$('gps').onclick=()=>gps(false);$('meth').value=method;$('meth').onchange=e=>{method=+e.target.value;put('pz_m',method);load()};
+ui();load();setInterval(tick,1000);gps(true);
+</script><link rel="stylesheet" href="skin.css"></body></html>
